@@ -86,6 +86,7 @@ You (the main conversation) run on `MODEL_MAIN`, a cheap model chosen for coordi
    Bad: `"explora cómo funciona el checkout"`. Good: `"Find where the order total is calculated (definition, not callers). Probably modules/custom/commerce_custom. I need to add a handling fee after tax."`
 
    If the returned ranges are not enough, re-ask NARROWER with what you learned — do not fall back to opening files wholesale. And treat its labels as they are: VERIFIED is usable; ASSUMED needs confirmation before you build on it.
+6. **Parallel by default.** Delegations that do not depend on each other (two searches, module vs theme vs tests, one unit per language or per project, a test run beside a browser check) go out in ONE message: OpenCode several `subagent` calls with `background: true`, Claude Code several `Agent` calls. Collect every result before you go on, and never end your turn with one still running. Your own tool calls follow the same rule: independent reads and checks in one message, and related shell commands in one `ssh web '…'` or one script, not one command per step. Parallel work shares one site and one database: one writer per file, and site-changing commands (`deploy`, `updb`, `cim`, `cr`) only in your session.
 
 ### Playbooks first
 

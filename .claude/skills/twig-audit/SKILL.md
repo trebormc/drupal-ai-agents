@@ -51,6 +51,10 @@ grep -rn "\.entity\." TPL
 
 # Anti-pattern 7: attributes built as strings
 grep -rnE "class=\"[^\"]*\{\{" TPL
+
+# Fatal on Twig 3 (HTTP 500 "Unexpected token"): inline if on for was removed.
+# Fix with an inner {% if %} or the |filter filter.
+grep -rnE "\{%-? *for .* if " TPL
 ```
 
 A grep hit is a CANDIDATE, not a confirmed issue — always read the template before reporting.

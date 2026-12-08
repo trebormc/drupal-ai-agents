@@ -50,7 +50,8 @@ ssh web ./vendor/bin/phpstan analyse $DDEV_DOCROOT/modules/custom/<module>
 | `core_version_requirement: ^10.2 \|\| ^11 \|\| ^12` in EVERY info.yml (submodules too) | REQUIRED |
 | `REQUIREMENT_*` constants (removed in D12) | REQUIRED — normalize ONCE (one helper converting the `RequirementSeverity` enum and legacy ints to a single int), NOT the bot's per-line `DeprecationHelper::backwardsCompatibleCall()` |
 | PHPUnit annotations → attributes | REJECT while D10 is supported: `#[DataProvider]` is invisible to PHPUnit 9 → data-provider tests silently break on D10. Keep annotations, accept the doc-comment warnings, file a follow-up |
-| Procedural hooks → OOP `#[Hook]` classes | REJECT: needs D11.1+; procedural hooks work in 10/11/12. Optional even after dropping D10 |
+| Procedural hooks → OOP `#[Hook]` classes | REJECT: needs D11.1+; procedural hooks work in 10/11/12. Optional even after dropping D10. `#[Hook('preprocess_*')]` is FATAL on 11.1.0-11.1.7 (`LogicException: ... does not support attributes and must remain procedural` at container build): `HookCollectorPass::checkForProceduralOnlyHooks()` denies `preprocess_` until 11.1.8. Read that method at the oldest tag of every supported minor before choosing hook names |
+| Drush commands `extends DrushCommands` | Works on Drush 13. Drush 15.x (unreleased dev branch) no longer ships `src/Commands/DrushCommands.php`: a next-major CI job fails with `Class "Drush\Commands\DrushCommands" not found`. Read that job's composer log (`grep -i drush`) before blaming a missing package |
 | `#[RunTestsInSeparateProcesses]` on Kernel AND Functional test classes | REQUIRED (deprecated without it since D11.3, throws in D12; harmless on D10 — unknown attributes are ignored) |
 | Rector patch brace style | Always re-run PHPCS: bot output uses PSR-12 braces that violate the Drupal standard |
 

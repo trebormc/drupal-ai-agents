@@ -107,11 +107,19 @@ You own the design. Delegate implementation, stay in the lead.
    what can run in parallel agents (module vs theme vs tests touch disjoint files; this
    split is YOUR delegation plan — never write it into a brief or contract handed to
    another implementer, who would read it as "someone else owns the rest");
-   what two agents must never edit at once (one file, one config object); and the
+   what two agents must never edit at once (one file, one config object) nor RUN at once
+   against the shared site DB (two Behat or test runs, `cim`, a deploy: test users and
+   cleanup hooks delete each other's data; one runner, the others edit only); and the
    smallest number of delegations that is still safe.
 4. Delegate with a specific scope: file paths, the data shape and its organizing
-   structure, success criteria, and the contract text. Review the diff yourself; a
-   specialist's summary is not the artifact.
+   structure, success criteria, and the contract text. A read-only analyst running
+   beside a writer gets the list of files in flux and is told their content is unstable.
+   Never ask a subagent to write a findings/report file (Claude Code blocks it:
+   "Subagents should return findings as text"); ask for the content in its answer.
+   Review the diff yourself; a specialist's summary is not the artifact. After every
+   delegated write pass: `git status --short` (stray or empty files from shell
+   redirects), `php -l` on each new or changed PHP file, and
+   `grep -rln '</content>' <changed dirs>` (a tool wrapper tag written into a file).
 5. Verify on the matching surface (kernel/functional test + drush or browser
    evidence). Export config if changed.
 6. `code-review` CODE mode (conformance + quality). Summary: what you built, what you

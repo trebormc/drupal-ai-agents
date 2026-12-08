@@ -144,6 +144,17 @@ ssh web composer why-not drupal/package_name:^X.Y
 
 Then either update the blocking package FIRST (`ssh web composer update <blocker> --with-all-dependencies`) or report the conflict to the user. Do not use `--ignore-platform-reqs` or `--force` as a workaround: they install a combination Composer has just told you is broken.
 
+### Patching or Retiring Contrib
+
+- **Never edit a file under `modules/contrib/`, `core/` or `vendor/` by hand**: the next
+  `composer install` silently reverts it. Write a patch, register it under
+  `extra.patches` in `composer.json` (cweagans/composer-patches), run
+  `ssh web composer install`, and confirm the output shows "Applying patches for drupal/<package>".
+- **Retiring a contrib module takes two deploys**: first uninstall it through config
+  (`drush pmu` locally, export `core.extension`, deploy with `cim`); `composer remove` only
+  in a later deploy. Removing the code in the same deploy leaves `cim` uninstalling a
+  module whose code is already gone.
+
 ### Database Update Failures
 
 Run the Rollback Procedure above (restore DB from the verified backup, then have the user reset composer files).

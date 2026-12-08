@@ -61,6 +61,11 @@ parameters:
 
 **Note**: `mglaman/phpstan-drupal` is essential — it registers module/theme namespaces that PHPStan cannot discover from Composer autoloading alone.
 
+**Conditional excludes from a PHP include** (`includes: [phpstan-extra.php]`): return the keyed
+form `['parameters' => ['excludePaths' => ['analyse' => [...]]]]`. A plain list is accepted
+without error but never reaches the merged parameters, so the paths are still analysed
+(seen on PHPStan 2.x). Confirm with `ssh web ./vendor/bin/phpstan dump-parameters`.
+
 **Level guidance**: level 8 is the target for NEW custom code. If the project already has a `phpstan.neon` with a lower level, respect it. On legacy projects with many pre-existing errors, generate a baseline (`ssh web ./vendor/bin/phpstan analyse --generate-baseline`, with user approval) so only new errors fail — never "fix" unrelated legacy files to make a level pass, and never baseline errors in code you just wrote.
 
 ## PHPCS Configuration

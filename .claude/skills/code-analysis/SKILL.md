@@ -47,6 +47,10 @@ PHPCS/PHPStan/PHPUnit as fallback). Tool output feeds Step 3:
   X"), never a reason to expand the analysis.
 - Tests: run the module's existing suites. A failing test on scoped code is ALWAYS a
   BLOCKER.
+- Audit `complexity` lists only the worst 20 functions (`audit_complexity.settings:max_hotspots_display`;
+  duplication caps at `max_clones_display: 50`), so "no longer listed" after a refactor
+  is not "fixed". For the full list lift the cap and restore it in one command:
+  `ssh web drush cset audit_complexity.settings max_hotspots_display 5000 -y; ssh web drush audit:run complexity --format=json > out.json; ssh web drush cset audit_complexity.settings max_hotspots_display 20 -y`.
 
 ## Step 3 — Manual review with fixed classification
 

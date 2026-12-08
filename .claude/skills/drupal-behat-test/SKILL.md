@@ -417,8 +417,19 @@ class FeatureContext extends RawDrupalContext implements SnippetAcceptingContext
 3. Do not mix test logic in feature files. Logic goes in FeatureContext.
 4. Do not repeat Background in each scenario. Use the feature's Background.
 5. Do not create steps with hidden side effects. Each step should be predictable.
+6. Do not resize the browser only inside one scenario: the Selenium window is reused, so
+   the size leaks into every later scenario ("No visible element matches" with a mobile
+   layout in the failure screenshot). Set the viewport in each `@javascript` feature's
+   `Background`; mobile scenarios override it.
+7. Do not run two Behat processes against the same site DB (two agents, or an agent and
+   a user): shared test users and `@After*` cleanup hooks delete each other's data,
+   giving random "not found" failures and deadlocks. One runner per site DB.
 
 ## Execution Command
+
+Before a long run, read the project's own test-runner docs and scripts (a README, a
+`run.sh`, a parallel runner, the profile in `behat.yml`): they encode the tags,
+profile and environment the suite expects.
 
 ```bash
 # CONFIG is where the project keeps behat.yml (tests/behat/behat.yml in the
@@ -455,3 +466,5 @@ ssh web ./vendor/bin/behat --config=tests/behat/behat.yml --dry-run --append-sni
 | "No specifications found" | Wrong features path or running from wrong dir | Check `paths` in behat.yml; run with `--config=` pointing to the right file |
 | Selenium/driver connection errors | No Selenium/Chrome service in the project, or wrong `wd_host` | Run the detection in "Browser driver in DDEV" (**drupal-testing** skill); only `@javascript` scenarios need it — others run on browserkit_http. No driver → report, do not install |
 | Step "is undefined" | Custom step not loaded | Verify FeatureContext is listed in `contexts` and the class file path matches |
+| `--dry-run` errors on every feature | A context calls `\Drupal::...` in its `__construct()`; dry-run never bootstraps Drupal | Dry-run with a temporary copy of behat.yml without that context, then delete the copy; the real fix is resolving the service lazily |
+| Non-JS steps take seconds each on a big form (`fill in`, `select`) | Mink's named `field` XPath joins every input with every `<label>`: quadratic on forms with hundreds of fields | Measure per-step time first; then narrow the lookup to the control matched by `@name`/`@id` (custom step) before calling the Mink API |

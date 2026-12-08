@@ -16,6 +16,7 @@
     "glob": "allow",
     "grep": "allow",
     "webfetch": "allow",
+    "websearch": "allow",
     "skill": {
       "*": "allow"
     },

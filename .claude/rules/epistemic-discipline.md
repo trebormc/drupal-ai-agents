@@ -36,6 +36,7 @@ A claim that "sounds right" is a hypothesis, not a result.
 - **API claims**: never write a Drupal API call from memory when unsure — the classic failure is a plausible method that does not exist. Verify against THIS codebase: read the interface in `$DDEV_DOCROOT/core` or `modules/contrib`, or confirm live: `ssh web 'drush php:eval "var_dump(method_exists(\Drupal::entityTypeManager(), \"getStorage\"));"'`
 - **Behavior claims** ("this handles empty input"): trace the actual code path with that input in mind and cite `file:line` — do not assert from the shape of the code.
 - **Environment claims** ("tests pass", "PHPStan is clean"): only after running the command and reading its output. Expected output is not observed output.
+- **Config/env value claims** ("the model is X", "the flag is on"): a commented line (`#KEY=...`, `// ...`) is not active, and a grep or pipe that drops the `#` makes it look active. Filter comments (`grep -v '^\s*#'`), then confirm the effective value where it is resolved (the generated/merged config inside the container, or the runtime), never from a template or a commented example.
 
 *Avoids:* the confident wrong answer — the most expensive failure mode, because nobody re-checks it.
 

@@ -110,6 +110,23 @@ failure and reports the same deviation:
   `OK, but there were issues!` on any deprecation, which pushes a candidate to hide it with
   `#[IgnoreDeprecations]`.
 - Expected UI text is written in the site's default language.
+- `ssh web` lands in `/var/www/html`: when the repository is a subdirectory, every
+  `vendor/bin/...` command starts with `cd <repo> &&`.
+
+**Brief facts the PM must check.** A wrong fact in the brief misleads every candidate at
+once, and the judge then has to excuse the same defect in all of them. Before one of these
+binds, read the code that proves it; what you cannot prove is written as ASSUMED:
+
+- A UI claim ("the theme already styles it", "no theme change needed", "the block shows in
+  region X"): the page template and every component it embeds actually print that region,
+  at every breakpoint, and nothing hides it (a `hidden md:flex` wrapper, an emptiness check
+  that strips placeholders). If it cannot be proven from the templates, ask a planner or
+  candidate for a screenshot instead of asserting it.
+- A required test type: its dependencies are in `composer.lock` (Functional and
+  FunctionalJavascript tests need the Mink drivers) and the bootstrap runs in this tree.
+- A config shape the task relies on: compare the module's `config/install` with the active
+  config in `config/sync` when they can differ (sequence order, keys added later), because
+  translations and updates key on the install copy.
 
 ### Approaches mode
 
@@ -172,7 +189,7 @@ You compete on the investigation and the design, not on the code. The task is in
 Change nothing in the repository; scratch work stays out of it, and read-only `drush` is
 fine. Never write to the database either: no config or entity saves, no `php:eval` that
 saves. To learn how a save behaves, read the code or a kernel test; the host reports any
-config a planner leaves behind. No `bd` and no git writes. Follow the context budget below. Use `code-review` PLAN mode only when the task is
+config a planner leaves behind. No `bd` and no git writes. Follow the context budget and the work method below. Use `code-review` PLAN mode only when the task is
 significant by the four questions of CLAUDE.md: the planners' time counts in the result.
 
 Write `/var/www/html/arena-plan.md` in this order: outcome; the facts you verified, each
@@ -181,7 +198,13 @@ rejected; data model and public interfaces; file tree; traps found in this codeb
 live verification with exact commands and expected output; 3-6 yes/no rubric items; open
 questions. No implementation bodies. A claim you did not check is labeled ASSUMED.
 
-## Context budget (PLANNER and CANDIDATE)
+Write that file early and keep it current: create it with the outline within your first few
+steps, together with an `arena-report.md` whose first line is `STATUS: IN_PROGRESS`, and add
+each fact as you verify it. The planning phase has a deadline set by the fastest planner; a
+planner stopped there keeps only what is in the file, and a plan held in context until the
+end is lost whole.
+
+## Context budget (PLANNER, CANDIDATE, GRAFTER)
 
 Your session's context fills, then the harness compacts it: what you read is lost and read
 again, and a compaction that does not fit ends the run with nothing reported. Keep your own
@@ -195,15 +218,38 @@ context for decisions.
   `drush php` dump.
 - Write a fact down once (the plan, the report, a scratch note under `/tmp`) instead of
   carrying it by re-reading.
-- Run independent work in parallel: launch the subagents in one message, in the background
-  (OpenCode: `background: true` on the `subagent` tool; Claude Code: several `Agent` calls
-  in one message run at once), and collect every result before you go on. This holds while implementing,
-  not only while planning: separate investigations, long test suites, the `code-review`
-  pass, the browser check, and writing a test while you write the code it covers.
-- Parallel work shares one worktree, one database and one site, so: never two writers on
-  the same file; commands that change the site (`drush deploy`, `updb`, `cim`, `cr`, entity
-  or config saves) run only in your own session, never in a parallel subagent; and never
-  end your turn with a background subagent still running, because its work is lost.
+## Work method (PLANNER, CANDIDATE, GRAFTER)
+
+You are timed against the other candidates, and the fastest one sets the deadline. A run
+measured at a few hundred steps of one shell command each, re-reading core between edits,
+is cut with nothing to show; the same work in a few dozen steps finishes. "Work in parallel"
+alone has not changed that: apply these mechanics.
+
+- **Start from what is known.** In the implementation phase, the facts your plan verified
+  stand: investigate only what it marks ASSUMED or what the brief changed, and make the
+  first repository edit early. A fresh session reads the plan file, not core again.
+- **Several tool calls per message.** Reads, greps and checks that do not depend on each
+  other go out together in one message, never one per step.
+- **Batch shell work.** Related commands go in one `ssh web '…'` call or one script under
+  `/tmp`. A PHP or SQL probe is a file run with `ssh web drush php:script <file>`: write it
+  once and test it once, instead of rebuilding nested quotes step after step.
+- **Split, then delegate in parallel.** Before implementing, list the independent units
+  (module vs theme vs tests; one unit per language, config set or module; each verification
+  surface) and launch their subagents in one message, in the background (OpenCode:
+  `background: true` on the `subagent` tool; Claude Code: several `Agent` calls in one
+  message run at once). Collect every result before you go on. This holds while
+  implementing and verifying, not only while planning: separate investigations, long test
+  suites, the `code-review` pass, the browser check, and writing a test while you write the
+  code it covers.
+- **Shared state.** Parallel work shares one worktree, one database and one site, so: never
+  two writers on the same file; commands that change the site (`drush deploy`, `updb`,
+  `cim`, `cr`, entity or config saves) run only in your own session, never in a parallel
+  subagent; and never end your turn with a background subagent still running, because its
+  work is lost.
+- **Keep the report current.** Candidates and grafters create `arena-report.md` after the
+  first edit with `STATUS: IN_PROGRESS` and keep FILES and NOT DONE up to date; a run
+  stopped at the deadline is judged on that file. The final report replaces `IN_PROGRESS`
+  with its real status.
 
 ## CANDIDATE (candidate container)
 
@@ -220,8 +266,9 @@ never look for them. The brief at `/var/www/html/arena-brief.md` is the whole ta
    switching approach silently.
 2. Follow the matching playbook from the **task-playbooks** rule (usually Feature or Bug
    fix) with the contract as binding input. Delegate as usual (`code-explorer`,
-   `drupal-dev`, `drupal-theme`, `drupal-test-generator`) and follow the context budget
-   above: in an arena the run ends if your context does not fit. Every delegation brief starts with: "Arena candidate: no `bd`
+   `drupal-dev`, `drupal-theme`, `drupal-test-generator`) and follow the context budget and
+   the work method above: in an arena the run ends if your context does not fit, and a
+   serial run is cut at the deadline. Every delegation brief starts with: "Arena candidate: no `bd`
    commands, no git writes, no task id, touch only <paths>".
 3. Run the live verification the brief names and the quality checks; paste real
    output. "Inconclusive" is FAILED or PARTIAL, not DONE. Never change a test or its

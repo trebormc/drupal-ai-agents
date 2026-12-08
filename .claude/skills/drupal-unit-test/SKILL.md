@@ -16,7 +16,9 @@ description: >-
 ## Environment
 
 All commands via `ssh web`. Use `$DDEV_DOCROOT` for paths.
-Detect test gaps: `ssh web drush audit:run phpunit --filter="module:MODULE" --format=json`
+Detect test gaps: `ssh web drush audit:run testing --filter="module:MODULE" --format=json`
+(Audit >= 1.2.0; it counts test files per suite and runs nothing, so run PHPUnit itself to
+know whether tests pass).
 
 ## Test Metadata: Annotations or Attributes
 

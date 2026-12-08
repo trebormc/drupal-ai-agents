@@ -29,7 +29,29 @@ paths:
    `\Drupal::configFactory()->getEditable($name)->set(...)->save()`, and
    `\Drupal::languageManager()->getLanguageConfigOverride($langcode, $name)` for translations.
 4. `drush locale:update` can rewrite active config whose `langcode` is not `en`: run
-   `config:status` right after it.
+   `config:status` right after it. See "Multilingual sites" below.
+
+## Previewing an import
+
+There is no dry run for `config:import`. `echo n | ssh web drush cim` does NOT cancel:
+without a tty the confirmation is skipped and it imports. Preview with
+`ssh web drush config:status` (`--state=Different`) only.
+
+## Multilingual sites: locale rewrites config
+
+Locale syncs interface translations and config both ways. The check for every row below
+is `config:status` before and after, plus a diff of customized `locales_target` rows when
+interface strings matter.
+
+| Symptom | Cause | Do this, not that |
+|---|---|---|
+| After `drush en`, `drush updb` or `drush locale:update`, `cex` changes unrelated files (metatag defaults, webform, views labels, `language/*` overrides); updb prints "N configuration objects updated" | Every module install/update and every `locale:update` runs locale's config translation refresh over ALL config; `locale:update` also re-imports every project | `config:status` right after; export only your task's files. Never put `locale:update` in a plan just to ship a few strings. To add one language use `locale:update --langcodes=xx` (touches only that language) |
+| After restoring that drift with `cim`, shared strings ("Submit", "See more", language names) lose their customized interface translations | Importing config makes `LocaleConfigSubscriber` store the config value as the interface translation | Diff customized `locales_target` rows before/after any `cim` that follows a locale operation; restore rows via `locale.storage` (`findTranslation()->setString()->save()`), not with another `cim`. Restoring drift through the raw `config.storage` (write sync data) fires no config events |
+| `config:status` goes dirty right after `locale:update` on a clean site | Overrides identical to their source string are never saved as customized translations (`LocaleConfigSubscriber::saveCustomizedTranslation()`), so locale's update deletes them (`LocaleConfigManager::updateConfigTranslations()`) | A deploy that runs `locale:update` needs a final `drush cim -y` and a clean `config:status` |
+| A translated list (sequence) is shifted by one item, or an override meant to add an item replaces one | Overrides merge into base config BY INDEX (`NestedArray::mergeDeepArray(..., TRUE)` in `Config::setOverriddenData()`), and locale maps sequence translations by index against the module's `config/install` | Keep active order identical to `config/install` order; an override can only replace index N, never append |
+| `language.entity.und` / `zxx` show up in `cex` after adding a language | `ConfigurableLanguage::postSave()` calls `updateLockedLanguageWeights()` | Expected; commit the re-weighted locked languages with the new language |
+| Bulk-translating "translatable" schema strings mangles values (schema.org type `Place`, date `pattern`, pathauto `pattern`, webform option keys, tokens) | Translatable in schema does not mean human text | Review metatag `tags.*`, patterns, option KEYS and token/Twig values by hand. `locale.default.config.storage` is a private service; use `locale.config_manager->isSupported($name)` to tell module-shipped config from site config |
+| Unrelated `'1'` → `1` diffs after a scripted `getEditable()->save()` | `Config::save()` casts values through typed config | Expected normalisation; check the diff is type-only before committing it |
 
 ## Commands
 

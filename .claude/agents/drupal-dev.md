@@ -117,6 +117,12 @@ Essential shortcut: `ssh web drush cr`
 Run these IN ORDER after every code change. Replace `MODULE` with the module machine name and `<TARGET>` with the module path.
 
 ```bash
+# 0. What the applier actually wrote: stray/empty files, parse errors, a wrapper tag
+#    written as a literal `</content>` line at the end of a new file:
+git status --short
+ssh web php -l <each new or changed PHP file>
+grep -rln '</content>' <TARGET>
+
 # 1. Check whether the Audit module is installed (run once per session):
 ssh web drush pm:list --filter=audit --format=list
 

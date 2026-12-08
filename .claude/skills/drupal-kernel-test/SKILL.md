@@ -423,6 +423,9 @@ Never use `-c core` alone and never rely on `--testsuite` — see the **drupal-t
 | `Class not found` | Stale autoloader or wrong namespace | `ssh web composer dump-autoload`; verify namespace matches directory path |
 | "Could not connect to database" | SIMPLETEST_DB not set | Use Form CORE with explicit env vars (above) |
 | `$this->render()` returns empty or throws about the theme | No active theme in the fixture | Install `stark` and set `system.theme` default in setUp() (pattern above) |
+| A mock set with `$this->container->set()` is silently replaced by the real service (results look like inverted logic) | Saving languages/config/modules rebuilds the container, which drops hand-set services | Swap the service in the auxiliary test module's `ServiceProviderBase::alter()` (`setClass()` + `setArguments([])`); it survives every rebuild |
+| "Cannot add field '..._property_data.content_translation_source': table doesn't exist" | `content_translation.manager->setEnabled()` ran before `installEntitySchema()` | `installEntitySchema()` first, then `setEnabled()` and `clearCachedFieldDefinitions()` |
+| Menu-link code green in the test, but production links stored as `internal:/alias` are skipped as unrouted | `MenuLinkContent` freezes `base:alias` when the link is unrouted at save time; `Url::fromUri('internal:/alias')` built AFTER the alias exists comes back routed, so the test never hits that branch | Build the `internal:` Url before creating the alias and assert `isRouted()` is FALSE first |
 | A post_update hook "never runs" in a module-install test | Core marks existing post_updates as run when the module is installed | Test the behaviour through the mechanism that runs on install (e.g. `interface translation` keys, `hook_install`), not the post_update |
 
 ## Before blaming your code

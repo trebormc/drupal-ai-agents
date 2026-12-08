@@ -32,18 +32,20 @@ unquoted code is split or evaluated before Drush sees it.
 | Enable module | `ssh web drush en <module> -y` |
 | Uninstall module | `ssh web drush pmu <module> -y` |
 | Check Drupal status | `ssh web drush status` |
-| Run cron | `ssh web drush cron` |
+| Run cron | `ssh web drush cron` — runs EVERY `hook_cron` and cron job (imports, mail, feeds): never use it to exercise one feature; call that service via `drush php:eval` |
 | One-time login | `ssh web drush uli` |
 | List enabled modules | `ssh web drush pm:list --status=enabled` |
 | Check pending updates | `ssh web drush updb --no` |
 | Watchdog logs | `ssh web drush ws --count=20` |
 | Rebuild permissions | `ssh web 'drush php:eval "node_access_rebuild();"'` |
-| Locale update | `ssh web drush locale:check && ssh web drush locale:update` |
+| Locale update | `ssh web drush locale:check && ssh web drush locale:update` — rewrites translated config site-wide; read "Multilingual sites" in the config-management rule first |
 
 ## After code changes
 
 1. `ssh web drush updb -y` — only if you added an update or post-update hook
-2. `ssh web drush cr` (rebuild caches)
+2. `ssh web drush cr` (rebuild caches). After changing arguments in `*.services.yml`
+   run it ALONE first and check its exit: any other drush call on the stale container
+   ("Circular reference detected for service") can leave a half-applied state.
 
 Do not run `cim` here: it overwrites active config that has not been exported
 yet, including the change you are in the middle of.
@@ -79,7 +81,8 @@ PHP
 
 Place the class in `src/Drush/Commands/` (namespace
 `Drupal\<module>\Drush\Commands`): Drush discovers it there with no
-`drush.services.yml`, which Drush 13 no longer reads. Use the attribute pattern:
+`drush.services.yml`, which Drush 13 no longer reads. Use the attribute pattern
+(Drush 13; the 15.x dev branch drops `DrushCommands`, see **drupal-multi-version-compat**):
 
 ```php
 <?php

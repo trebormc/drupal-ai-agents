@@ -107,6 +107,26 @@ When a module must arrive translated (a site whose default language is not Engli
   `config/optional/language/` or via config translation.
 - Schema: human-readable strings use type `label` (translatable), not `string` — see
   the **config-management** skill.
+- Locale rewrites translated config on `drush en`, `updb`, `locale:update` and `cim`: see
+  "Multilingual sites" in the config-management rule before any of them.
+
+## Adding a language and verifying translations
+
+- `drush locale:update` fails with "destination directory 'translations://' is not
+  properly configured": create `sites/default/files/translations` (writable) and rerun.
+- English overrides when English is not the default language: locale never generates
+  `language/en`. Call `\Drupal::service('locale.config_manager')->updateConfigTranslations($names, ['en'])`
+  (shipped config only); site-built config needs hand-written overrides.
+- Admin config-entity list pages load entities override-free
+  (`ConfigEntityListBuilder::load()`); check a translated label on a form or page such as
+  `/xx/node/add`, not on the admin list.
+- Drush fakes `HTTP_ACCEPT_LANGUAGE: en` and never aligns the config-override language
+  with the interface language, so `drush cr` on a multilingual site can warm caches keyed
+  by language (`entity_bundle_field_definitions:*:xx`) with another language's config.
+  Symptom: labels in the wrong language right after a CLI cache rebuild. Check with
+  `drush php:eval 'print \Drupal::languageManager()->getCurrentLanguage()->getId() . " " . \Drupal::languageManager()->getConfigOverrideLanguage()->getId();'`;
+  if they differ, do not trust the first page after `drush cr`: delete the
+  `cache_discovery` rows ending in `:xx` (a web request rebuilds them correctly) and reload.
 
 ## Detection — audit generated or existing code
 

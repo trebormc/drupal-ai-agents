@@ -179,17 +179,18 @@ Never apply without user confirmation.
 Run in order of speed (Unit -> Kernel -> Functional). Skip any suite whose directory does not exist (check with `ssh web test -d <TARGET>/tests/src/Unit`).
 
 ```bash
-# Via Audit module (preferred)
-ssh web drush audit:run phpunit \
-  --filter="module:<MODULE_NAME>" --format=json
-
-# Direct PHPUnit (fallback) — if the project has phpunit.xml at the root:
+# If the project has phpunit.xml at the root:
 ssh web ./vendor/bin/phpunit <TARGET>/tests/src/Unit
 
-# Direct PHPUnit (fallback) — if there is NO project phpunit.xml:
+# If there is NO project phpunit.xml:
 ssh web env SIMPLETEST_DB=mysql://db:db@db/db SIMPLETEST_BASE_URL=http://localhost \
-  ./vendor/bin/phpunit -c $DDEV_DOCROOT/core <TARGET>/tests/src/Unit
+  BROWSERTEST_OUTPUT_DIRECTORY=/tmp \
+  ./vendor/bin/phpunit -c $DDEV_DOCROOT/core/phpunit.xml.dist <TARGET>/tests
 ```
+
+Not `drush audit:run phpunit` / `audit:run testing` as the "tests green" check: since
+Audit 1.2.0 `audit_testing` replaces the obsolete `audit_phpunit` and only counts test
+files per suite, it never executes them.
 
 See the **drupal-testing** skill, section "Running PHPUnit" (canonical pattern and setup-error table).
 

@@ -20,7 +20,7 @@ All commands run via `ssh web`. All modules go in
 
 ## Module structure
 
-Replace every `{module_name}` placeholder with the module machine name (lowercase, underscores, e.g. `event_manager`) and `{Module Name}` with the human-readable name.
+Replace every `{module_name}` placeholder with the module machine name (lowercase, underscores, e.g. `event_manager`) and `{Module Name}` with the human-readable name. The name (and its path) must not contain `tests`: `drush pm:list` skips every extension whose path contains that substring, so the module installs but never appears there.
 
 ```
 $DDEV_DOCROOT/modules/custom/{module_name}/
