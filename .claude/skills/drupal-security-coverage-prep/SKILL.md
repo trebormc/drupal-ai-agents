@@ -91,7 +91,10 @@ reviewers like most.
 
 ## Step 4 — Report
 
-Table: defect / verified-safe (with the defense argument) / process gap. Explicitly list what
+Table: defect / verified-safe (with the defense argument) / process gap. Each defect names
+the attacker (anonymous or the permission needed), the ingress `file:line`, the path to the
+sink and the gain beyond that permission, as the `code-review` Security reviewer requires;
+its severity follows the gain. Explicitly list what
 coverage EXCLUDES so the user calibrates: external binaries and libraries, vulnerabilities
 requiring admin permissions, sandbox projects.
 
