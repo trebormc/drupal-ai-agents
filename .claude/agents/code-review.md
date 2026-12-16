@@ -99,6 +99,7 @@ render arrays), user-facing UI (accessibility, translations).
 - A service shared by two surfaces (REST + MCP, UI + API): the pre-existing surface keeps its accepted keys and response shape; new keys reach it only on purpose
 - Sensitive data not logged or exposed
 - File upload validation if applicable
+- The Drupal attack classes and what core already stops: `references/drupal-attack-classes.md` of the `drupal-security-coverage-prep` skill (cached access results, Views without the access tag, field exposure through JSON:API, Markup objects, open redirects, request-chosen query structure, uploads, SSRF)
 
 **Every security finding states** (missing one of these → SUSPECTED at most):
 - **Attacker**: anonymous, authenticated, or the Drupal role/permission they need.

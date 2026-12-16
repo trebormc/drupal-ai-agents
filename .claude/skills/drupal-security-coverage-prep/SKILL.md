@@ -63,6 +63,10 @@ Code work is wasted if these are missing:
    review` builds this table into `inventory.md`.
 8. **Route parameters** — invalid values must yield `NotFoundHttpException` (404), not a
    rendered 200 error page.
+9. **Drupal attack classes and defaults** — walk `references/drupal-attack-classes.md`: each
+   class against the module's code, and the defaults table against what the module ships or
+   changes (config/install, permissions, settings it documents). It also says what core
+   already stops, so a plain `RedirectResponse` or a `condition()` field name is not reported.
 
 ```bash
 M=$DDEV_DOCROOT/modules/custom/<module>
