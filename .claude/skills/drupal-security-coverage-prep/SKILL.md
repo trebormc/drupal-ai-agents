@@ -57,6 +57,10 @@ Code work is wasted if these are missing:
    `$_GET/$_POST/$_REQUEST` access → all defects.
 7. **Permissions** — every route has `_permission`/`_entity_access`; admin-level permissions
    declare `restrict access: true` in `*.permissions.yml`.
+   Then compare siblings: list every route of the module (name, path, methods, access,
+   `_csrf_token`) in one table and read it row against row. The defect is usually the outlier,
+   a state-changing route without the token or access check the others carry. `ai-arena
+   review` builds this table into `inventory.md`.
 8. **Route parameters** — invalid values must yield `NotFoundHttpException` (404), not a
    rendered 200 error page.
 
