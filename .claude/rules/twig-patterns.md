@@ -50,6 +50,24 @@ Whitespace: Twig removes the single newline right after a `%}` or `#}`, so a tag
 line joins the next line (for example a `{% endfor %}` before an `<input>` in an
 `inline_template`). When the markup must stay byte-identical, compare rendered output.
 
+Empty field check: `{% if content.field_x[0] is defined %}`. `content.field_x` alone is
+never empty (it always carries `#cache`), and `|render|striptags|trim` renders the field
+twice for a yes/no.
+
+## SDC props (Drupal 11.5+)
+
+11.5 stopped adding an implicit `object` type to every prop, so a value that does not match
+the declared type throws `InvalidComponentException` ("NULL value found, but a string is
+required") and the page returns 500.
+
+- A `string` prop gets `|default('')`, never `|default(null)`; an empty field read as
+  `paragraph.field_x.value` gives NULL.
+- Better: read entity values in preprocess (`$entity->get('field_x')->first()?->value`)
+  and pass plain values to the component; add the entity's cache metadata there.
+- Search API fulltext values are `TextValue` objects: cast them to string in preprocess.
+- A view only fails on rows whose value is empty: check several result pages
+  (`?page=N`), not the first one.
+
 ## Component Isolation
 
 ```twig

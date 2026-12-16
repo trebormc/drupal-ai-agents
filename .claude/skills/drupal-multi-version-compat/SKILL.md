@@ -55,6 +55,21 @@ ssh web ./vendor/bin/phpstan analyse $DDEV_DOCROOT/modules/custom/<module>
 | `#[RunTestsInSeparateProcesses]` on Kernel AND Functional test classes | REQUIRED (deprecated without it since D11.3, throws in D12; harmless on D10 — unknown attributes are ignored) |
 | Rector patch brace style | Always re-run PHPCS: bot output uses PSR-12 braces that violate the Drupal standard |
 
+### Reproducing a next-major or previous-major CI failure locally
+
+The local site runs one core and one PHPUnit, so the failing job's commands pass locally.
+Next major runs `drupal/core` dev-main (new PHPDoc types) and the newest PHPUnit; previous
+major runs PHPUnit 9 (annotations only).
+
+- Logs without a token: `https://git.drupalcode.org/project/<module>/-/jobs/<id>/raw`
+  (the GitLab API returns 401). Package versions are in that pipeline's composer job log.
+- PHPStan errors that come from new core PHPDoc: a temporary neon that includes the module's
+  `phpstan.neon` and lists `stubFiles:` with the new core signatures copied from dev-main
+  reproduces the job's exact errors.
+- PHPUnit 9 or the newest major: run the matching phar from phar.phpunit.de
+  (`php phpunit-9.6.phar`) against a minimal test with the same pattern; the site's PHPUnit
+  cannot tell you.
+
 ### The REQUIREMENT_* normalization pattern
 
 `REQUIREMENT_ERROR` etc. are deprecated since D11.2 and removed in D12; the replacement is the

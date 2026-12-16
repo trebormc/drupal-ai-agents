@@ -60,6 +60,11 @@ ssh web "cd $DDEV_DOCROOT/themes/custom/mytheme && npm run build"
 `ssh web` reads your stdin: inside a `while read` loop it swallows the rest of the input,
 so add `</dev/null`.
 
+A probe that hangs (a lock wait, a prompt, a batch) never returns. OpenCode moves any shell
+command still running after 120 s to the background and `opencode run` waits for every
+background job before it exits, so one hung probe keeps the whole session alive after its
+work is done. Bound one-off probes: `timeout 60 ssh web drush php:script - <<'PHP'`.
+
 ## Critical Rules
 
 - **Use `ssh web drush <command>`** to run Drush commands (drush is in the web container's PATH)

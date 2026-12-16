@@ -51,6 +51,11 @@ PHPCS/PHPStan/PHPUnit as fallback). Tool output feeds Step 3:
   duplication caps at `max_clones_display: 50`), so "no longer listed" after a refactor
   is not "fixed". For the full list lift the cap and restore it in one command:
   `ssh web drush cset audit_complexity.settings max_hotspots_display 5000 -y; ssh web drush audit:run complexity --format=json > out.json; ssh web drush cset audit_complexity.settings max_hotspots_display 20 -y`.
+- Ignore markers that phpcs accepts. A marker covers only the NEXT line. jscpd: open with a
+  docblock sentence ending in a period (`...: jscpd:ignore-start.`), close with
+  `// jscpd:ignore-end.`. `// audit-ignore-next-line: <reason>.` ends with a period and fits
+  in 80 characters. In Twig, put `{# audit-ignore-next-line: ... #}` inside a multi-line tag,
+  directly above the offending attribute line, not above the tag.
 
 ## Step 3 — Manual review with fixed classification
 

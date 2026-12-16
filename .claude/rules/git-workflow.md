@@ -21,3 +21,7 @@ ${GIT_POLICY}
   deletion, whatever the flags allow.
 - When a git write is blocked, do not try to work around it — present the
   changes and let the user run the command manually.
+- The Bash guard in `.claude/settings.json` matches substrings anywhere in the command,
+  heredoc bodies included: a prompt or script whose text says "git commit" or ends in
+  `rm -rf ` is blocked, and every step of that command chain is lost with it. Write such
+  files with the Write tool and keep deletions out of the chain.

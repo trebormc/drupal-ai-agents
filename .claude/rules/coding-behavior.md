@@ -31,6 +31,7 @@ Touch only what you must. **Every changed line must trace directly to the user's
 
 - Don't "improve" adjacent code, comments, or formatting you weren't asked to touch.
 - Don't refactor things that aren't broken. Match existing style even if you'd do it differently.
+- Existing style is not a standard. When the code you must touch goes against Drupal core or community practice (fields read in Twig instead of preprocess, render arrays drilled), write your change the community way and say so; do not copy the local pattern because it is the most common one.
 - If you notice unrelated dead code or problems, MENTION them in your summary — don't fix them.
 - DO remove imports/variables/functions that YOUR change made unused. Don't remove pre-existing dead code.
 

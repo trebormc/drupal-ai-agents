@@ -190,6 +190,12 @@ global:
     - core/once
 ```
 
+Declare every global the library's JS uses (`core/jquery`, `core/drupal`, `core/once`,
+`core/drupalSettings`). Since core 11.5, `core.libraries.yml` has no `weight` on jQuery or
+`drupal.js`, so load order comes only from `dependencies`: a missing one gives
+"jQuery is not defined" / "Drupal is not defined" on pages where no other library pulled it
+in first. A page that works proves nothing; load the library on a page without other JS.
+
 ---
 
 ## TailwindCSS Integration

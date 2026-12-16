@@ -158,6 +158,15 @@ tests, smoke tests, E2E flows in projects that do not use Behat.
 15. **When new tests pass on their first run, prove they can fail.** Break the code on
     purpose, one mutation per behaviour (drop a filter, a `COALESCE`, a guard), confirm a test
     goes red, restore it. A test that survives its mutant is covering nothing.
+16. **Enter through the same door the user does.** A Kernel test that calls the controller
+    method directly stays green while the route is broken (wrong route provider, missing
+    parameter converter); one that calls `setNewRevision()` itself stays green while the
+    real form never creates a revision (a theme or form alter that hides
+    `revision_information` makes the unposted checkbox count as unchecked). Send a request
+    through `http_kernel` or submit the real form, and assert the effect.
+17. **One test run at a time while others edit.** Parallel agents running PHPUnit share
+    the site database: missing `test*` tables, transient 500s. Results gathered while code
+    was changing are not a baseline; run the full suite once at the end with nobody editing.
 
 Directory layout, canonical PHPUnit run pattern (ROOT/CORE forms + setup-error table),
 coverage targets: **drupal-testing** skill.
