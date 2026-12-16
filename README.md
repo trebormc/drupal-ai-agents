@@ -284,7 +284,7 @@ Reusable skill definitions that agents can invoke:
 | `drupal-functional-test` | Functional tests: forms, permissions, HTML output |
 | `drupal-functionaljs-test` | FunctionalJavascript: AJAX, modals, autocompletes, WebDriverTestBase |
 | `drupal-behat-test` | Behat: BDD, acceptance testing, Gherkin scenarios |
-| `drupal-playwright-test` | Playwright: visual regression, cross-browser, E2E test files |
+| `drupal-playwright-test` | Playwright: visual regression, cross-browser, E2E and read-only smoke test files |
 | `drupal-test-suite-audit` | Audit and refactor an existing test suite: remove zero-value tests, close DI gaps |
 
 ### Development

@@ -167,6 +167,12 @@ tests, smoke tests, E2E flows in projects that do not use Behat.
 17. **One test run at a time while others edit.** Parallel agents running PHPUnit share
     the site database: missing `test*` tables, transient 500s. Results gathered while code
     was changing are not a baseline; run the full suite once at the end with nobody editing.
+18. **Never turn a test green by weakening it.** A failing test is fixed in the code, or in
+    the test only when the test itself is wrong, and then you say why. Loosening an
+    assertion, changing the expected status code or permission, or skipping the test
+    (`markTestSkipped()`, `test.skip()`, a removed `@group`) to get a pass hides the defect
+    the test was written to catch. If the requirement really changed, say so in the report
+    with the change to the assertion: a reviewer reads it like a change to production code.
 
 Directory layout, canonical PHPUnit run pattern (ROOT/CORE forms + setup-error table),
 coverage targets: **drupal-testing** skill.

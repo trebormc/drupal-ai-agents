@@ -179,7 +179,7 @@ Adding a new rule = drop a `.md` file in `.claude/rules/` — no registration ne
 | `drupal-functional-test` | Functional tests: forms, permissions, HTML output |
 | `drupal-functionaljs-test` | FunctionalJavascript: AJAX, modals, autocompletes |
 | `drupal-behat-test` | Behat: BDD, acceptance testing, Gherkin |
-| `drupal-playwright-test` | Playwright: visual regression, cross-browser, E2E |
+| `drupal-playwright-test` | Playwright: visual regression, cross-browser, E2E, read-only smoke suites |
 | `performance-audit` | Caching, queries, lazy builders, bottlenecks |
 | `drupal-render-pipeline` | Expert render/caching semantics: bubbling, AccessResult, lazy builder constraints, escaping |
 | `drupal-update` | Safe Composer update workflow |
