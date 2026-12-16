@@ -357,7 +357,10 @@ read-only for you too (probes and scratch databases go under `/tmp`). Output
 Inputs per label under `arena/<slug>/candidates/<label>/`: `diff.patch`, `report.md`,
 `gates.json` (site, config, phpstan, phpcs, phpunit, report: pass|fail|skip; `report`
 fails when the report's FILES and the changed files differ, in either direction), `gates/*.log`,
-`files-changed.txt`, the SELF-REVIEW section of the report (what the author found and fixed),
+`files-changed.txt`, `watch.log` (raw database writes the candidate ran by hand, from its
+harness's own events; empty = none: cleaning up its own test rows is fine, a verification
+that passes only because of such a write does not count), the SELF-REVIEW section of the
+report (what the author found and fixed),
 and the reviews run with that label's site: `review-self.md` by a fresh session of the
 author's model, `review-x1.md`... by different models. A label the prompt names as stopped at the deadline is unfinished. Labels are blind: you do not know, and must not guess, which
 harness or model produced which.
