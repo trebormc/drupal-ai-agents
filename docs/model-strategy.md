@@ -56,6 +56,15 @@ CC_MODEL_NORMAL=sonnet
 CC_MODEL_CHEAP=haiku
 CC_MODEL_APPLIER=haiku
 CC_MODEL_VISION=sonnet
+
+# Codex models (OpenAI model ids; used only with ddev-codex)
+CX_MODEL_MAIN=gpt-6.2-sol
+CX_MODEL_GENIUS=gpt-6.3-astra
+CX_MODEL_SMART=gpt-6.3-astra
+CX_MODEL_NORMAL=gpt-6.2-sol
+CX_MODEL_CHEAP=gpt-6-luna
+CX_MODEL_APPLIER=gpt-6-luna
+CX_MODEL_VISION=gpt-6.1-terra
 ```
 
 ## Cost Optimization
@@ -77,8 +86,8 @@ harness serves three roles, so an orchestrator in one harness hands work to anot
 | `AI_REVIEW_HARNESS` / `AI_REVIEW_TIER` | `self` / `GENIUS` | Independent read-only review with an empty context |
 | `AI_VISUAL_HARNESS` / `AI_VISUAL_TIER` | `self` / `VISION` | Second opinion on screenshots (the tier must accept images) |
 
-Harness values are `self`, `opencode` and `claude`. The tier resolves with the target
-harness's table (`OC_MODEL_*` or `CC_MODEL_*`). ddev-agents-sync writes the resolved
+Harness values are `self`, `opencode`, `claude` and `codex`. The tier resolves with the
+target harness's table (`OC_MODEL_*`, `CC_MODEL_*` or `CX_MODEL_*`). ddev-agents-sync writes the resolved
 values to `/agents-data/delegation.env` and ships the `ai-delegate` command. That command
 runs the task in a fresh session of the target harness: over SSH when it is the other
 container, locally when it is the same one. It returns only the `## REPORT` block and

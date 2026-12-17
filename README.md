@@ -187,6 +187,15 @@ CC_MODEL_NORMAL=sonnet
 CC_MODEL_CHEAP=haiku
 CC_MODEL_APPLIER=haiku
 CC_MODEL_VISION=sonnet
+
+# Codex models (OpenAI model ids; used only with ddev-codex)
+CX_MODEL_MAIN=gpt-6.2-sol
+CX_MODEL_GENIUS=gpt-6.3-astra
+CX_MODEL_SMART=gpt-6.3-astra
+CX_MODEL_NORMAL=gpt-6.2-sol
+CX_MODEL_CHEAP=gpt-6-luna
+CX_MODEL_APPLIER=gpt-6-luna
+CX_MODEL_VISION=gpt-6.1-terra
 ```
 
 When synced via [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync), `envsubst` replaces tokens with the correct values for each tool. To override without forking this repo, create a private repo with just `.env.agents` and add it as a second entry in `AGENTS_REPOS`.
@@ -403,6 +412,7 @@ This configuration package is part of [DDEV AI Workspace](https://github.com/tre
 | [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync) | Auto-syncs this repo, resolves model tokens, generates tool-specific configs. | Syncs this package |
 | [ddev-opencode](https://github.com/trebormc/ddev-opencode) | [OpenCode](https://opencode.ai) AI CLI container. Reads agents from `/agents-opencode`. | Consumer |
 | [ddev-claude-code](https://github.com/trebormc/ddev-claude-code) | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI container. Reads agents from `/agents-claude`. | Consumer |
+| [ddev-codex](https://github.com/trebormc/ddev-codex) | [Codex CLI](https://github.com/openai/codex) container. Reads AGENTS.md, agent roles and skills from `/agents-codex`. | Consumer |
 | [ddev-ralph](https://github.com/trebormc/ddev-ralph) | Autonomous AI task orchestrator. Uses `ralph-planner` agent and Beads workflow. | Consumer |
 | [ddev-ai-arena](https://github.com/trebormc/ddev-ai-arena) | Host package (skill + scripts, not a DDEV add-on) that runs N AI candidates in isolated worktree environments, gates them mechanically and judges them blind. | Consumer: the `arena-protocol` skill defines its roles |
 | [ddev-beads](https://github.com/trebormc/ddev-beads) | [Beads](https://github.com/steveyegge/beads) git-backed task tracker. | Task tracking |

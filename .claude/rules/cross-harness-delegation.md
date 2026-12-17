@@ -1,5 +1,5 @@
 ---
-description: Cross-harness delegation — when the main conversation hands a task to another AI harness (OpenCode, Claude Code) with ai-delegate, how to brief it, and how to trust the result
+description: Cross-harness delegation — when the main conversation hands a task to another AI harness (OpenCode, Claude Code, Codex) with ai-delegate, how to brief it, and how to trust the result
 ---
 
 # Cross-Harness Delegation
