@@ -65,3 +65,39 @@ The single biggest cost lever is `$MODEL_MAIN`: the main conversation loop domin
 Development agents (drupal-dev, drupal-theme, drupal-test-generator) intentionally run on $MODEL_NORMAL instead of $MODEL_SMART: their prompts are structured (exact commands, decision tables, verification steps) so they do not require top-tier reasoning. Quality is protected by the $MODEL_SMART gates (code-review, output-verifier). If budget is tight, downgrade $MODEL_NORMAL agents before touching the quality gates — never downgrade code-review first.
 
 Delegation is not free: a subagent starts with a cold cache and re-reads context as fresh input, which can cost more than a warm cached read on the main model. Delegate work that is output/reasoning-heavy and context-light; handle trivial or context-heavy steps inline.
+
+## Cross-Harness Delegation
+
+The tiers above choose a model inside one harness. `.env.agents` can also choose which
+harness serves three roles, so an orchestrator in one harness hands work to another:
+
+| Variable | Default | Role |
+|----------|---------|------|
+| `AI_DELEGATE_HARNESS` / `AI_DELEGATE_TIER` | `self` / `NORMAL` | Routine work already analysed: explore and summarise, apply a written plan |
+| `AI_REVIEW_HARNESS` / `AI_REVIEW_TIER` | `self` / `GENIUS` | Independent read-only review with an empty context |
+| `AI_VISUAL_HARNESS` / `AI_VISUAL_TIER` | `self` / `VISION` | Second opinion on screenshots (the tier must accept images) |
+
+Harness values are `self`, `opencode` and `claude`. The tier resolves with the target
+harness's table (`OC_MODEL_*` or `CC_MODEL_*`). ddev-agents-sync writes the resolved
+values to `/agents-data/delegation.env` and ships the `ai-delegate` command. That command
+runs the task in a fresh session of the target harness: over SSH when it is the other
+container, locally when it is the same one. It returns only the `## REPORT` block and
+keeps the full transcript in a log under `/tmp/ai-delegate/`. The orchestrator's guidance
+is the `cross-harness-delegation` rule.
+
+Why it can pay off:
+
+- **Cost and speed.** Routine work runs on a cheaper, faster or local model, and only
+  the report enters the orchestrator's context.
+- **Independence.** A reviewer from another harness or model family starts from zero
+  and shares fewer blind spots with the orchestrator.
+
+What it costs:
+
+- Every call starts cold: no prompt cache, no history. Small or context-heavy tasks are
+  cheaper inline.
+- The orchestrator has to verify each `done` itself, because a cheaper model is wrong
+  with the same confidence as right.
+
+Measure on your own tasks before you change the defaults.
+

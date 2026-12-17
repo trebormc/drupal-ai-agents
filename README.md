@@ -9,7 +9,7 @@ The **brain** of the [DDEV AI Workspace](https://github.com/trebormc/ddev-ai-wor
 >
 > Created by [Robert Menetray](https://menetray.com) · Sponsored by [DruScan](https://druscan.com)
 
-This repository is **not** a DDEV add-on. It is a configuration package that gets synced into OpenCode and Claude Code containers via [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync). It provides 11 specialized agents, 15 rules, and 38 skills tailored for Drupal development. The agents understand Drupal APIs, coding standards, caching, render arrays, the module/theme ecosystem, and quality tools like PHPStan, PHPCS, and PHPUnit.
+This repository is **not** a DDEV add-on. It is a configuration package that gets synced into OpenCode and Claude Code containers via [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync). It provides 11 specialized agents, 16 rules, and 38 skills tailored for Drupal development. The agents understand Drupal APIs, coding standards, caching, render arrays, the module/theme ecosystem, and quality tools like PHPStan, PHPCS, and PHPUnit.
 
 ## Quick Install
 
@@ -82,10 +82,11 @@ drupal-ai-agents/
 │   │   ├── task-router.md
 │   │   ├── visual-analyzer.md
 │   │   └── visual-test.md
-│   ├── rules/                        15 rule sets loaded as instructions
+│   ├── rules/                        16 rule sets loaded as instructions
 │   │   ├── beads-workflow.md
 │   │   ├── coding-behavior.md
 │   │   ├── config-management.md
+│   │   ├── cross-harness-delegation.md
 │   │   ├── ddev-environment.md
 │   │   ├── drupal-coding-standards.md
 │   │   ├── drupal-testing.md
@@ -257,6 +258,7 @@ All rules are global instructions loaded in both tools: Claude Code reads `.clau
 | `coding-behavior.md` | Global | LLM behavioral guardrails: surface assumptions, simplicity first, surgical changes, verifiable goals |
 | `epistemic-discipline.md` | Global | Reasoning guardrails: intent under the words, risk-weighted effort, evidence over plausibility, confidence labels, self-attack, answer-first reporting |
 | `engineering-principles.md` | Global | Design defaults with their triggers: laziness, subtract first, model the domain, boundary discipline, idempotent operations, build the lever, prove it works, fix root causes, encode lessons in structure |
+| `cross-harness-delegation.md` | Global | Handing one task to another harness (OpenCode, Claude Code) with `ai-delegate`: routine work, independent review and visual review roles set in `.env.agents`; the brief, the report, and verifying it |
 | `task-playbooks.md` | Global | Task-shaped workflows: investigation, bug fix (reproduce → binary search → failing test → same-surface verify), feature, refactoring (pin behavior first), prototype, hillclimb (measured loop against a target), issue intake (restate, reproduce, route), autonomous run, session handoff; the "tests alone are not sufficient" bar |
 | `drupal-coding-standards.md` | Global | Strict types, 2-space indent, type hints, DI, cache metadata, quality checklist |
 | `twig-patterns.md` | Global | Presentation only, render full fields, cache bubbling, anti-patterns |

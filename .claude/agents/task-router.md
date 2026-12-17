@@ -84,7 +84,7 @@ Keep it short. Return ONLY the routing plan:
 **Task**: [one-line restatement]
 
 ### Steps
-1. **[agent-name | inline]** — [what to do]
+1. **[agent-name | ai-delegate:<role> | inline]** — [what to do]
    Context to pass: [the minimum the agent needs: paths, requirements, constraints]
    Check: [an exact command or observable output the orchestrator (a CHEAP model)
    can run/see verbatim — "verify it works" is not a check; `ssh web drush cr &&
@@ -109,6 +109,13 @@ Keep it short. Return ONLY the routing plan:
    include `code-review` after significant backend/frontend changes.
 5. **Be fast**: your answer should normally take no tool calls, or at most 2-3
    quick lookups.
+6. **Cross-harness roles**: read `/agents-data/delegation.env` (one Read). For a
+   role whose `AI_<ROLE>_HARNESS` is not `self`, a step of that kind may name
+   `ai-delegate:delegate` (routine work already analysed: a sweep to summarise, a
+   written plan to apply), `ai-delegate:review` (the final review; it replaces or
+   follows `code-review`) or `ai-delegate:visual` (screenshot second opinion)
+   instead of a subagent. The orchestrator runs it with the **cross-harness-delegation**
+   rule. Keep subagents for steps that need conversation context.
 
 ## Language
 
