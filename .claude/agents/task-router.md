@@ -109,7 +109,8 @@ Keep it short. Return ONLY the routing plan:
    include `code-review` after significant backend/frontend changes.
 5. **Be fast**: your answer should normally take no tool calls, or at most 2-3
    quick lookups.
-6. **Cross-harness roles**: read `/agents-data/delegation.env` (one Read). For a
+6. **Cross-harness roles**: read `/agents-data/delegation.env` (one Read; no
+   file means every role is `self`: plan with subagents only). For a
    role whose `AI_<ROLE>_HARNESS` is not `self`, a step of that kind may name
    `ai-delegate:delegate` (routine work already analysed: a sweep to summarise, a
    written plan to apply), `ai-delegate:review` (the final review; it replaces or

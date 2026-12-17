@@ -21,6 +21,9 @@ Read the settings once per session:
 grep HARNESS /agents-data/delegation.env
 ```
 
+No file, or every role `self`: delegation is off. Use your own subagents as
+usual and skip the rest of this rule.
+
 | Role | Setting | Use it for |
 |---|---|---|
 | `delegate` | `AI_DELEGATE_HARNESS` / `AI_DELEGATE_TIER` | Routine work you have already analysed: explore an area and summarise it, apply a written plan, generate tests from a spec, mechanical refactors |
